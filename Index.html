@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Advanced Blog & Store</title>
+<style>
+body {font-family: Arial; margin:0; background:#f4f4f4;}
+header {background:#111; color:#fff; padding:15px; text-align:center;}
+nav {background:#333; padding:10px; text-align:center;}
+nav a {color:#fff; margin:0 10px; text-decoration:none;}
+.container {padding:20px;}
+.card {background:#fff; padding:15px; margin-bottom:15px; border-radius:10px; box-shadow:0 2px 5px rgba(0,0,0,0.1);} 
+input, button {padding:10px; margin:5px 0; width:100%;}
+button {background:#111; color:#fff; border:none; cursor:pointer;}
+.hidden {display:none;}
+</style>
+</head>
+<body>
+
+<header>
+<h1>My Blog & Online Store</h1>
+</header>
+
+<nav>
+<a href="#" onclick="showSection('blog')">Blog</a>
+<a href="#" onclick="showSection('store')">Store</a>
+<a href="#" onclick="showSection('dashboard')">Dashboard</a>
+<a href="#" onclick="showSection('auth')">Login</a>
+</nav>
+
+<div class="container">
+
+<!-- AUTH -->
+<div id="auth" class="card">
+<h2>Login / Signup</h2>
+<input type="text" id="username" placeholder="Username">
+<input type="password" id="password" placeholder="Password">
+<button onclick="signup()">Sign Up</button>
+<button onclick="login()">Login</button>
+</div>
+
+<!-- BLOG -->
+<div id="blog" class="card hidden">
+<h2>Blog Posts</h2>
+<div id="posts"></div>
+</div>
+
+<!-- STORE -->
+<div id="store" class="card hidden">
+<h2>Products</h2>
+<div id="products"></div>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashboard" class="card hidden">
+<h2>Admin Dashboard</h2>
+<h3>Add Blog Post</h3>
+<input type="text" id="postTitle" placeholder="Title">
+<input type="text" id="postContent" placeholder="Content">
+<button onclick="addPost()">Add Post</button>
+
+<h3>Add Product</h3>
+<input type="text" id="productName" placeholder="Product Name">
+<input type="number" id="productPrice" placeholder="Price">
+<button onclick="addProduct()">Add Product</button>
+</div>
+
+</div>
+
+<script>
+let user = null;
+
+function showSection(section) {
+  document.querySelectorAll('.card').forEach(el => el.classList.add('hidden'));
+  document.getElementById(section).classList.remove('hidden');
+}
+
+function signup() {
+  localStorage.setItem('user', document.getElementById('username').value);
+  alert('Signup successful');
+}
+
+function login() {
+  user = localStorage.getItem('user');
+  if(user) {
+    alert('Login successful');
+    showSection('dashboard');
+  } else {
+    alert('No user found');
+  }
+}
+
+function addPost() {
+  let title = document.getElementById('postTitle').value;
+  let content = document.getElementById('postContent').value;
+  let post = `<div class='card'><h3>${title}</h3><p>${content}</p></div>`;
+  document.getElementById('posts').innerHTML += post;
+}
+
+function addProduct() {
+  let name = document.getElementById('productName').value;
+  let price = document.getElementById('productPrice').value;
+  let product = `<div class='card'><h3>${name}</h3><p>₦${price}</p><button onclick='pay()'>Buy</button></div>`;
+  document.getElementById('products').innerHTML += product;
+}
+
+function pay() {
+  alert('Connect Paystack or Flutterwave here');
+}
+</script>
+
+</body>
+</html>
